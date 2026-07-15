@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/raft-kv-store
+configfile: pytest.ini
+plugins: asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+tests/test_fault_tolerance.py::test_majority_partition_makes_progress_minority_does_not PASSED [  7%]
+tests/test_fault_tolerance.py::test_minority_catches_up_after_heal PASSED [ 15%]
+tests/test_fault_tolerance.py::test_stale_leader_steps_down_after_partition_heals PASSED [ 23%]
+tests/test_fault_tolerance.py::test_repeated_random_partitions_never_produce_dual_leaders PASSED [ 30%]
+tests/test_leader_election.py::test_single_leader_elected PASSED         [ 38%]
+tests/test_leader_election.py::test_reelection_after_leader_failure PASSED [ 46%]
+tests/test_leader_election.py::test_only_one_leader_per_term_even_under_churn PASSED [ 53%]
+tests/test_log_consistency.py::test_follower_with_conflicting_entries_converges PASSED [ 61%]
+tests/test_log_consistency.py::test_log_compaction_and_snapshot_catchup PASSED [ 69%]
+tests/test_log_replication.py::test_committed_writes_replicate_to_all_nodes PASSED [ 76%]
+tests/test_log_replication.py::test_reads_reflect_prior_committed_writes PASSED [ 84%]
+tests/test_log_replication.py::test_delete_removes_key_everywhere PASSED [ 92%]
+tests/test_log_replication.py::test_writes_survive_leader_crash_mid_stream PASSED [100%]
+
+============================= 13 passed in 35.95s ==============================
